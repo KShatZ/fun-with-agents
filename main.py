@@ -1,6 +1,6 @@
 from anthropic import Anthropic
 
-from agent import create_agent
+from agent import Agent
 from config import config
 
 
@@ -19,7 +19,7 @@ def get_user_input() -> str | None:
 
 def main():
     client = Anthropic(api_key=config.anthropic_api_key)
-    agent = create_agent(client, get_user_input)
+    agent = Agent(client=client, get_input=get_user_input)
 
     
 if __name__ == "__main__":

@@ -3,14 +3,12 @@ from typing import Callable
 from anthropic import Anthropic
 from pydantic import BaseModel, ConfigDict
 
-class Agent(BaseModel):
-    model_config = ConfigDict(arbitrary_types_allowed=True)
 
-    client: Anthropic
-    get_user_message: Callable
+class Agent():
 
-def create_agent(client: Anthropic, input_func: callable) -> Agent:
-    return Agent(
-        client=client,
-        get_user_message=input_func
-    )
+    def __init__(self, client: Anthropic, get_input:Callable):
+        self.client = client
+        self.get_user_input = get_input
+
+    def run():
+        pass

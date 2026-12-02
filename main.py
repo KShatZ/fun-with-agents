@@ -6,10 +6,10 @@ from config import config
 
 def get_user_input() -> str | None:
     try:
-        user_input = input("")
+        user_input = input(config.user_input_prefix)
         return user_input
     except (EOFError, KeyboardInterrupt): # Ctrl+D, Ctrl+C
-        print(config.exit_message)
+        print(f"\n{config.exit_message}")
         return None
     except Exception as e:
         # TODO: Come back to this, might want to return something else
@@ -20,7 +20,7 @@ def get_user_input() -> str | None:
 def main():
     client = Anthropic(api_key=config.anthropic_api_key)
     agent = Agent(client=client, get_input=get_user_input)
+    agent.run()
 
-    
 if __name__ == "__main__":
     main()

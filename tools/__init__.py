@@ -1,4 +1,11 @@
+# --- Model Definitions --- #
 from .models.tool_definition import ToolDefinition
 from .models.tool_result import ToolResult
 
+# --- Custom Errors --- #
+class ToolExecutionError(Exception):
+    """Raised when a tool encounters an error during exectuion"""
+    pass
+
+# --- Tools --- #
 from .read_file import ReadFile

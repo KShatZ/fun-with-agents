@@ -2,7 +2,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
-from tools import ToolDefinition
+from tools import ToolDefinition, ToolExecutionError
 
 
 class ReadFileInput(BaseModel):
@@ -22,12 +22,12 @@ def read_file(path: str) -> str:
 
     file = Path(path)
     if not file.is_file():
-        raise ValueError("The provided path either does not exist or is not a file.")
+        raise ToolExecutionError(f"The provided path '{path}' either does not exist or is not a file.")
     
     try:
         return file.read_text(encoding="utf-8")
     except Exception as e:
-        raise Exception(f"Error reading file at path {path}: {e}")
+        raise ToolExecutionError(f"Error reading file at path {path}: {e}")
    
 ReadFile = ToolDefinition(
     name="read_file",

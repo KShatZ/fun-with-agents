@@ -3,13 +3,16 @@ from typing import Callable
 from anthropic import Anthropic
 
 from config import config
-from tools import ToolDefinition, ToolResult
+from tools import ALL_TOOLS, ToolDefinition, ToolResult
     
 
 class Agent():
-    def __init__(self, client: Anthropic, get_input:Callable, tools: list[ToolDefinition] = []):
+    def __init__(self, client: Anthropic, get_input:Callable, tools: list[ToolDefinition] = None):
         self.client = client
         self.get_user_input = get_input
+
+        if tools is None:
+            tools = ALL_TOOLS  
         self.tools = [tool.model_dump(exclude=("function")) for tool in tools]
         self.tool_functions = {tool.name: tool.function for tool in tools}
 

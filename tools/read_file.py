@@ -5,9 +5,6 @@ from pydantic import BaseModel, Field
 from tools import ToolDefinition, ToolExecutionError
 
 
-class ReadFileInput(BaseModel):
-    path: str = Field(description="The local file path of the file to read the contents of.")
-    
 def read_file(path: str) -> str:
     """A tool that reads a file at the given path on the system.
 
@@ -20,7 +17,7 @@ def read_file(path: str) -> str:
     :rtype: str
     """
 
-    file = Path(path)
+    file = Path(path).expanduser()
     if not file.is_file():
         raise ToolExecutionError(f"The provided path '{path}' either does not exist or is not a file.")
     
@@ -29,11 +26,15 @@ def read_file(path: str) -> str:
     except Exception as e:
         raise ToolExecutionError(f"Error reading file at path {path}: {e}")
    
+
+class ReadFileInput(BaseModel):
+    path: str = Field(description="The local file path of the file to read the contents of.")
+    
 ReadFile = ToolDefinition(
     name="read_file",
     description=(
-        "Reads and returns the contents of a local file path."
-        "Works only on files such as text, code, config, documents, etc..."
+        "Reads and returns the contents of a local file path. "
+        "Works only on files such as text, code, config, documents, etc... "
         "Large files, binaries, or files that don't really have human readable "
         "text should not be read. Use this tool when you need to examine file contents "
         "to give an answer or process file contents in order to fulfill a user request. "

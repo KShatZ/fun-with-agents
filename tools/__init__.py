@@ -9,3 +9,6 @@ class ToolExecutionError(Exception):
 
 # --- Tools --- #
 from .read_file import ReadFile
+from .list_files import ListFiles
+
+ALL_TOOLS = [ReadFile, ListFiles]

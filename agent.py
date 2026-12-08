@@ -49,15 +49,16 @@ class Agent():
                         tool_result = self._execute_tool(tool_id, tool_name, params)
                         tool_results.append(tool_result.model_dump())
 
-                if tool_results:
-                    conversation.append({
-                        "role": "user",
-                        "content": tool_results
-                    })
-                    prompt_user = False
-                else:
+                if not tool_results:
                     prompt_user = True
-            
+                    continue
+                
+                conversation.append({
+                    "role": "user",
+                    "content": tool_results
+                })
+                prompt_user = False
+
             except Exception as e:
                 print(
                     "There was an error that occured generating your response. " +

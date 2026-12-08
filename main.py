@@ -2,7 +2,11 @@ from anthropic import Anthropic
 
 from agent import Agent
 from config import config
+from tools import ReadFile
 
+TOOLS = [
+    ReadFile,
+]
 
 def get_user_input() -> str | None:
     try:
@@ -19,7 +23,7 @@ def get_user_input() -> str | None:
 
 def main():
     client = Anthropic(api_key=config.anthropic_api_key)
-    agent = Agent(client=client, get_input=get_user_input)
+    agent = Agent(client=client, get_input=get_user_input, tools=TOOLS)
     agent.run()
 
 if __name__ == "__main__":

@@ -5,7 +5,17 @@ from pydantic import BaseModel, Field
 from tools import ToolDefinition, ToolExecutionError
 
 
-def write_file(path: str, content: str):
+def write_file(path: str, content: str) -> str:
+    """Given a path and content, creates a new file along with directories if they don't exist
+    and writes the provided content to the file.
+
+    :param path: The local path where to create the new file
+    :type path: str
+    :param content: The content to write to the new file
+    :type content: str
+    :return: Success message signifying how many characters were written to the path
+    :rtype: str
+    """
 
     file = Path(path).expanduser()
     if file.is_dir():
